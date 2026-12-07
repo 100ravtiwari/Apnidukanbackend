@@ -198,17 +198,17 @@ public class ThemeService : IThemeService
                 ShowColorSplash = true,
                 FestiveCategories = new()
                 {
-                    new() { Id = "holi_gulal", Title = "Organic Gulal & Colors", Label = "Herbal & Safe", Icon = "🎨", SearchTag = "Gulal", Price = 99, OriginalPrice = 150 },
-                    new() { Id = "holi_pichkari", Title = "Pichkaris & Water Guns", Label = "Kids Special", Icon = "🔫", SearchTag = "Pichkari", Price = 149, OriginalPrice = 220 },
-                    new() { Id = "holi_gujiya", Title = "Fresh Mawa Gujiya", Label = "Haldiram Special", Icon = "🥟", SearchTag = "Gujiya", Price = 240, OriginalPrice = 280 },
-                    new() { Id = "holi_thandai", Title = "Thandai & Cold Drinks", Label = "Chilled Refreshers", Icon = "🥛", SearchTag = "Thandai" },
-                    new() { Id = "holi_snacks", Title = "Crispy Namkeen & Mathri", Label = "Party Treats", Icon = "🍟", SearchTag = "Namkeen" },
+                    new() { Id = "holi_gulal", Title = "Organic Gulal & Colors", Label = "Herbal & Safe", Icon = "🎨", SearchTag = "Gulal", Price = 99, OriginalPrice = 150, ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Holi_colours.jpg?width=600" },
+                    new() { Id = "holi_pichkari", Title = "Pichkaris & Water Guns", Label = "Kids Special", Icon = "🔫", SearchTag = "Pichkari", Price = 149, OriginalPrice = 220, ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Holi_shop.jpg?width=600" },
+                    new() { Id = "holi_gujiya", Title = "Fresh Mawa Gujiya & Sweets", Label = "Haldiram Special", Icon = "🥟", SearchTag = "Sweets", Price = 240, OriginalPrice = 280, ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kaju_katli_dessert_-_top_view.jpg" },
+                    new() { Id = "holi_thandai", Title = "Thandai & Cold Drinks", Label = "Chilled Refreshers", Icon = "🥛", SearchTag = "Cold Drinks", ImageUrl = "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "holi_snacks", Title = "Crispy Namkeen & Chips", Label = "Party Treats", Icon = "🍟", SearchTag = "Snacks", ImageUrl = "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&auto=format&fit=crop&q=80" },
                 },
                 GiftShopItems = new()
                 {
-                    new() { Id = "holi_sweet_box", Name = "Holi Gujiya & Sweet Box", Category = "Mawa Sweets", SearchTag = "Gujiya" },
-                    new() { Id = "holi_thandai_mix", Name = "Premium Kesar Thandai", Category = "Beverages", SearchTag = "Thandai" },
-                    new() { Id = "holi_namkeen_platter", Name = "Spicy Mathri & Bhujia Platter", Category = "Snacks", SearchTag = "Namkeen" }
+                    new() { Id = "holi_sweet_box", Name = "Holi Gujiya & Sweet Box", Category = "Mawa Sweets", SearchTag = "Sweets", ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kaju_katli_dessert_-_top_view.jpg" },
+                    new() { Id = "holi_thandai_mix", Name = "Premium Kesar Thandai & Drinks", Category = "Beverages", SearchTag = "Drinks", ImageUrl = "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "holi_namkeen_platter", Name = "Spicy Chips & Party Snacks", Category = "Snacks", SearchTag = "Snacks", ImageUrl = "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&auto=format&fit=crop&q=80" }
                 }
             },
 
@@ -227,15 +227,17 @@ public class ThemeService : IThemeService
                 ShowTirangaRibbon = true,
                 FestiveCategories = new()
                 {
-                    new() { Id = "ind_sweets", Title = "Tricolor Mithai & Ladoos", Label = "Desh Ki Mithai", Icon = "🇮🇳", SearchTag = "Sweets", Price = 180, OriginalPrice = 220 },
-                    new() { Id = "ind_staples", Title = "100% Indian Chakki Atta", Label = "Aashirvaad & Fortune", Icon = "🌾", SearchTag = "Atta" },
-                    new() { Id = "ind_ghee", Title = "Pure Desi Cow Ghee", Label = "Swadeshi Health", Icon = "🧈", SearchTag = "Ghee" },
-                    new() { Id = "ind_dryfruits", Title = "Premium Indian Nuts", Label = "Healthy India", Icon = "🥜", SearchTag = "Dry Fruits" },
+                    new() { Id = "ind_sweets", Title = "Tricolor Mithai & Ladoos", Label = "Desh Ki Mithai", Icon = "🇮🇳", SearchTag = "Sweets", Price = 180, OriginalPrice = 220, ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kaju_katli_dessert_-_top_view.jpg" },
+                    new() { Id = "ind_staples", Title = "100% Indian Chakki Atta", Label = "Aashirvaad & Fortune", Icon = "🌾", SearchTag = "Atta", ImageUrl = "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ind_ghee", Title = "Pure Desi Cow Ghee", Label = "Swadeshi Health", Icon = "🧈", SearchTag = "Ghee", ImageUrl = "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ind_dryfruits", Title = "Premium Indian Nuts", Label = "Healthy India", Icon = "🥜", SearchTag = "Dry Fruits", ImageUrl = "https://images.unsplash.com/photo-1508736793122-f516e3ba5569?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ind_chai", Title = "Assam & Darjeeling Tea", Label = "Morning Chai", Icon = "☕", SearchTag = "Tea", ImageUrl = "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80" },
                 },
                 GiftShopItems = new()
                 {
-                    new() { Id = "ind_tiranga_pack", Name = "Tricolor Celebration Hamper", Category = "Sweets & Dry Fruits", SearchTag = "Sweets" },
-                    new() { Id = "ind_chai_pack", Name = "Assam & Darjeeling Special Tea", Category = "Tea & Biscuits", SearchTag = "Tea" }
+                    new() { Id = "ind_tiranga_pack", Name = "Tricolor Celebration Hamper", Category = "Sweets & Dry Fruits", SearchTag = "Sweets", ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kaju_katli_dessert_-_top_view.jpg" },
+                    new() { Id = "ind_chai_pack", Name = "Assam & Darjeeling Special Tea", Category = "Tea & Biscuits", SearchTag = "Tea", ImageUrl = "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ind_dryfruit_pack", Name = "Desi Dry Fruit Pack", Category = "Healthy Nuts", SearchTag = "Dry Fruits", ImageUrl = "https://images.unsplash.com/photo-1508736793122-f516e3ba5569?w=600&auto=format&fit=crop&q=80" }
                 }
             },
 
@@ -254,15 +256,17 @@ public class ThemeService : IThemeService
                 ShowSnowfall = true,
                 FestiveCategories = new()
                 {
-                    new() { Id = "ny_party", Title = "Party Munchies & Chips", Label = "Crunchy Snacks", Icon = "🎉", SearchTag = "Chips" },
-                    new() { Id = "ny_drinks", Title = "Chilled Cold Drinks & Mocktails", Label = "Party Drinks", Icon = "🥤", SearchTag = "Drinks" },
-                    new() { Id = "ny_cakes", Title = "Cakes & Cookies", Label = "Sweet Moments", Icon = "🎂", SearchTag = "Biscuit" },
-                    new() { Id = "ny_chocolates", Title = "Chocolates & Gift Boxes", Label = "Celebration", Icon = "🍫", SearchTag = "Chocolate" },
+                    new() { Id = "ny_party", Title = "Party Munchies & Chips", Label = "Crunchy Snacks", Icon = "🎉", SearchTag = "Chips", Price = 99, OriginalPrice = 140, ImageUrl = "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ny_drinks", Title = "Chilled Cold Drinks & Mocktails", Label = "Party Drinks", Icon = "🥤", SearchTag = "Drinks", ImageUrl = "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ny_cakes", Title = "Cakes & Cookies", Label = "Sweet Moments", Icon = "🎂", SearchTag = "Biscuit", ImageUrl = "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ny_chocolates", Title = "Chocolates & Gift Boxes", Label = "Celebration", Icon = "🍫", SearchTag = "Chocolate", ImageUrl = "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ny_decor", Title = "Christmas Tree & Party Decor", Label = "Winter Lights", Icon = "🎄", SearchTag = "Gift", ImageUrl = "https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=600&auto=format&fit=crop&q=80" },
                 },
                 GiftShopItems = new()
                 {
-                    new() { Id = "ny_party_hamper", Name = "Midnight Party Snack Box", Category = "Chips & Drinks", SearchTag = "Snacks" },
-                    new() { Id = "ny_choco_box", Name = "Premium Chocolate Hamper", Category = "Cadbury & Imported", SearchTag = "Chocolate" }
+                    new() { Id = "ny_party_hamper", Name = "Midnight Party Snack Box", Category = "Chips & Drinks", SearchTag = "Snacks", ImageUrl = "https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ny_choco_box", Name = "Premium Chocolate Hamper", Category = "Cadbury & Ferrero", SearchTag = "Chocolate", ImageUrl = "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "ny_cookies_box", Name = "Fresh Bakery Cakes & Cookies", Category = "Celebration Cakes", SearchTag = "Biscuit", ImageUrl = "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&auto=format&fit=crop&q=80" }
                 }
             },
 
@@ -281,14 +285,17 @@ public class ThemeService : IThemeService
                 ShowCrescentStars = true,
                 FestiveCategories = new()
                 {
-                    new() { Id = "eid_seviyan", Title = "Roasted Seviyan & Vermicelli", Label = "Sheer Khurma", Icon = "🍲", SearchTag = "Seviyan" },
-                    new() { Id = "eid_dates", Title = "Kimia & Medjool Dates", Label = "Fresh Dates", Icon = "🌴", SearchTag = "Dates" },
-                    new() { Id = "eid_ghee", Title = "Pure Desi Cow Ghee", Label = "Aromatic Taste", Icon = "🧈", SearchTag = "Ghee" },
-                    new() { Id = "eid_dryfruits", Title = "Almonds, Pistachio & Kesar", Label = "Royal Dry Fruits", Icon = "🥜", SearchTag = "Dry Fruits" },
+                    new() { Id = "eid_seviyan", Title = "Roasted Seviyan & Sheer Khurma", Label = "Festive Feast", Icon = "🍲", SearchTag = "Seviyan", Price = 149, OriginalPrice = 199, ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Sheer_khurma.jpg?width=600" },
+                    new() { Id = "eid_dates", Title = "Kimia & Medjool Dates", Label = "Fresh Dates", Icon = "🌴", SearchTag = "Dates", ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/DATES_MEDJOOL.jpg?width=600" },
+                    new() { Id = "eid_ghee", Title = "Pure Desi Cow Ghee", Label = "Aromatic Taste", Icon = "🧈", SearchTag = "Ghee", ImageUrl = "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "eid_dryfruits", Title = "Almonds, Pistachio & Kesar", Label = "Royal Dry Fruits", Icon = "🥜", SearchTag = "Dry Fruits", ImageUrl = "https://images.unsplash.com/photo-1508736793122-f516e3ba5569?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "eid_sweets", Title = "Eid Sweets & Milk Treats", Label = "Sweet Gift", Icon = "🍮", SearchTag = "Sweets", ImageUrl = "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&auto=format&fit=crop&q=80" },
                 },
                 GiftShopItems = new()
                 {
-                    new() { Id = "eid_hamper", Name = "Eid Special Dry Fruit & Dates Box", Category = "Royal Gifting", SearchTag = "Gift" }
+                    new() { Id = "eid_hamper", Name = "Eid Special Dry Fruit & Dates Box", Category = "Royal Gifting", SearchTag = "Gift", ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/DATES_MEDJOOL.jpg?width=600" },
+                    new() { Id = "eid_nuts_pack", Name = "Royal Almond & Pista Tin", Category = "Dry Fruits", SearchTag = "Dry Fruits", ImageUrl = "https://images.unsplash.com/photo-1508736793122-f516e3ba5569?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "eid_choco_pack", Name = "Festive Chocolate Gift Box", Category = "Gift Hampers", SearchTag = "Chocolate", ImageUrl = "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&auto=format&fit=crop&q=80" }
                 }
             },
 
@@ -306,14 +313,17 @@ public class ThemeService : IThemeService
                 BgColor = "#311042",
                 FestiveCategories = new()
                 {
-                    new() { Id = "rakhi_chocolates", Title = "Cadbury Celebrations Box", Label = "Sweet Bond", Icon = "🍫", SearchTag = "Celebrations", Price = 175, OriginalPrice = 200 },
-                    new() { Id = "rakhi_sweets", Title = "Fresh Kaju Katli & Ladoo", Label = "Desi Ghee Mithai", Icon = "🍬", SearchTag = "Sweets" },
-                    new() { Id = "rakhi_hampers", Title = "Sister Special Gift Hampers", Label = "Festive Gifts", Icon = "🎁", SearchTag = "Gift" },
-                    new() { Id = "rakhi_pooja", Title = "Roli, Chawal & Aarti Thali", Label = "Pooja Set", Icon = "🪔", SearchTag = "Pooja" },
+                    new() { Id = "rakhi_chocolates", Title = "Cadbury Celebrations Box", Label = "Sweet Bond", Icon = "🍫", SearchTag = "Celebrations", Price = 175, OriginalPrice = 200, ImageUrl = "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "rakhi_sweets", Title = "Fresh Kaju Katli & Ladoo", Label = "Desi Ghee Mithai", Icon = "🍬", SearchTag = "Sweets", ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kaju_katli_dessert_-_top_view.jpg" },
+                    new() { Id = "rakhi_hampers", Title = "Sister Special Gift Hampers", Label = "Festive Gifts", Icon = "🎁", SearchTag = "Gift", ImageUrl = "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "rakhi_pooja", Title = "Designer Rakhi & Aarti Thali", Label = "Pooja Set", Icon = "🪔", SearchTag = "Pooja", ImageUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Rakhi_2.jpg?width=600" },
+                    new() { Id = "rakhi_dryfruits", Title = "Royal Dry Fruit Packs", Label = "Healthy Gift", Icon = "🥜", SearchTag = "Dry Fruits", ImageUrl = "https://images.unsplash.com/photo-1508736793122-f516e3ba5569?w=600&auto=format&fit=crop&q=80" },
                 },
                 GiftShopItems = new()
                 {
-                    new() { Id = "rakhi_combo", Name = "Rakhi + Celebrations + Kaju Katli Combo", Category = "Complete Gift Set", SearchTag = "Gift" }
+                    new() { Id = "rakhi_combo", Name = "Rakhi + Celebrations + Kaju Katli Combo", Category = "Complete Gift Set", SearchTag = "Gift", ImageUrl = "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "rakhi_choco_box", Name = "Chocolate & Gift Hampers", Category = "Cadbury & Ferrero", SearchTag = "Chocolate", ImageUrl = "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=600&auto=format&fit=crop&q=80" },
+                    new() { Id = "rakhi_mithai_box", Name = "Kaju Katli Gift Pack", Category = "Indian Mithai", SearchTag = "Sweets", ImageUrl = "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kaju_katli_dessert_-_top_view.jpg" }
                 }
             },
 

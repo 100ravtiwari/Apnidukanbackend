@@ -211,7 +211,11 @@ public class AuthService : IAuthService
         await _context.SaveChangesAsync();
 
         var users = await _context.Users.AsNoTracking().ToListAsync();
-        var exists = users.Any(u => !string.IsNullOrEmpty(u.Phone) && new string(u.Phone.Where(char.IsDigit).ToArray()).EndsWith(phone10));
+        // Customer OTP login MUST only check Customer accounts (never expose Staff/OrderManager/Admin profiles)
+        var exists = users.Any(u =>
+            u.Role == "Customer" &&
+            !string.IsNullOrEmpty(u.Phone) &&
+            new string(u.Phone.Where(char.IsDigit).ToArray()).EndsWith(phone10));
 
         // Send via SMS service (development logs to console / production calls SMS gateway)
         await _smsService.SendOtpSmsAsync(phone10, otp, "Customer Login / Signup");
@@ -240,9 +244,10 @@ public class AuthService : IAuthService
             return ApiResponse<AuthResponseDto>.Fail(otpError ?? "Invalid or expired OTP.");
         }
 
-        // Find existing user by phone
+        // Find existing Customer account ONLY by phone (never log into Staff/OrderManager/Admin accounts via customer OTP)
         var users = await _context.Users.ToListAsync();
         var user = users.FirstOrDefault(u =>
+            u.Role == "Customer" &&
             !string.IsNullOrEmpty(u.Phone) &&
             new string(u.Phone.Where(char.IsDigit).ToArray()).EndsWith(phone10));
 
@@ -250,10 +255,16 @@ public class AuthService : IAuthService
         {
             // Auto-create new Customer account on the fly!
             var customerName = string.IsNullOrWhiteSpace(dto.Name) ? $"Customer {phone10[^4..]}" : dto.Name.Trim();
+            var candidateEmail = $"{phone10}@dukan.local";
+            if (users.Any(u => u.Email.Equals(candidateEmail, StringComparison.OrdinalIgnoreCase)))
+            {
+                candidateEmail = $"cust_{phone10}_{Random.Shared.Next(100, 999)}@dukan.local";
+            }
+
             user = new User
             {
                 Name = customerName,
-                Email = $"{phone10}@dukan.local",
+                Email = candidateEmail,
                 Phone = $"+91 {phone10}",
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(Guid.NewGuid().ToString("N")),
                 Role = "Customer",
@@ -264,6 +275,11 @@ public class AuthService : IAuthService
             };
 
             _context.Users.Add(user);
+            await _context.SaveChangesAsync();
+        }
+        else if (!string.IsNullOrWhiteSpace(dto.Name) && (string.IsNullOrWhiteSpace(user.Name) || user.Name.StartsWith("Customer ")))
+        {
+            user.Name = dto.Name.Trim();
             await _context.SaveChangesAsync();
         }
 
@@ -312,11 +328,11 @@ public class AuthService : IAuthService
             return ApiResponse<UserDto>.Fail("User not found.");
         }
 
-        user.Name = dto.Name.Trim();
-        user.Phone = dto.Phone?.Trim();
-        user.Address = dto.Address?.Trim();
-        user.City = dto.City?.Trim();
-        user.Pincode = dto.Pincode?.Trim();
+        if (!string.IsNullOrWhiteSpace(dto.Name)) user.Name = dto.Name.Trim();
+        if (!string.IsNullOrWhiteSpace(dto.Phone)) user.Phone = dto.Phone.Trim();
+        if (dto.Address != null) user.Address = dto.Address.Trim();
+        if (dto.City != null) user.City = dto.City.Trim();
+        if (dto.Pincode != null) user.Pincode = dto.Pincode.Trim();
         if (!string.IsNullOrEmpty(dto.ProfileImageUrl))
         {
             user.ProfileImageUrl = dto.ProfileImageUrl.Trim();
