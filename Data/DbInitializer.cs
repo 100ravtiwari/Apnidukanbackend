@@ -7,7 +7,10 @@ public static class DbInitializer
 {
     public static async Task InitializeAsync(AppDbContext context)
     {
-        // 0. Ensure schema columns exist (Safe auto-migration for existing database)
+        // 0. Ensure database tables are created first on fresh DB
+        await context.Database.EnsureCreatedAsync();
+
+        // 0b. Ensure schema columns exist (Safe auto-migration for existing database)
         try
         {
             await context.Database.ExecuteSqlRawAsync(@"
@@ -49,9 +52,6 @@ public static class DbInitializer
         {
             Console.WriteLine($"Schema auto-migration notice: {ex.Message}");
         }
-
-        // Ensure database tables are created
-        await context.Database.EnsureCreatedAsync();
 
         // 1. Seed Staff & Demo Users if not present
         if (!context.Users.Any(u => u.Email == "admin@dukan.com"))
