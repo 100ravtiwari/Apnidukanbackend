@@ -41,7 +41,7 @@ public class SendMobileOtpDto
 public class SendMobileOtpResponseDto
 {
     public string Phone { get; set; } = string.Empty;
-    public string Otp { get; set; } = string.Empty;
+    public string? Otp { get; set; }
     public bool IsNewUser { get; set; }
     public string Message { get; set; } = string.Empty;
 }

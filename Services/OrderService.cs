@@ -794,8 +794,15 @@ public class OrderService : IOrderService
             return ApiResponse<OrderDto>.Fail("Order item not found.");
         }
 
+        if (item.IsUnavailable)
+        {
+            return ApiResponse<OrderDto>.Fail($"Item '{item.ProductName}' is already settled.");
+        }
+
         item.IsUnavailable = true;
-        item.UnavailableAction = dto.Action; // "Refund" or "Replace"
+        var normalizedAction = dto.Action.Equals("DeductCOD", StringComparison.OrdinalIgnoreCase) ? "Refund" : dto.Action;
+        item.UnavailableAction = normalizedAction; // "Refund" (Online Refund or COD Deduction) or "Replace"
+        var isCodOrder = order.PaymentMethod.Trim().Equals("COD", StringComparison.OrdinalIgnoreCase);
 
         var record = new UnavailableProductDetail
         {
@@ -803,24 +810,41 @@ public class OrderService : IOrderService
             OrderItemId = dto.OrderItemId,
             ProductName = item.ProductName,
             UnavailableQuantity = item.Quantity,
-            Action = dto.Action,
+            Action = normalizedAction,
             SettledBy = settledBy,
             CreatedAt = DateTime.UtcNow
         };
 
-        if (dto.Action == "Refund")
+        string responseMsg;
+        if (normalizedAction == "Refund")
         {
             var refund = dto.RefundAmount > 0 ? dto.RefundAmount : item.TotalPrice;
             item.RefundAmount = refund;
-            record.IsRefundSettled = true;
             record.RefundAmount = refund;
             order.OrderActionTypeId = 5; // 5 = Settlement (script2.sql [Master].[OrderActionType])
 
-            // Reduce order total amount for customer
+            // Reduce order total amount for customer (both COD payable & Online revised total)
             order.TotalAmount = Math.Max(0m, order.TotalAmount - refund);
             order.SubTotal = Math.Max(0m, order.SubTotal - refund);
+
+            if (isCodOrder)
+            {
+                // COD order: customer hasn't paid yet, so minus from COD bill (no online PG refund needed)
+                record.IsRefundSettled = false;
+                var codNote = $"COD Adjusted: -₹{refund:0.##} ({item.ProductName} Out of Stock). Updated COD Payable: ₹{order.TotalAmount:0.##}.";
+                order.Notes = string.IsNullOrWhiteSpace(order.Notes) ? codNote : $"{order.Notes} | {codNote}";
+                responseMsg = $"'{item.ProductName}' Out of Stock: ₹{refund:0.##} deducted from COD bill! Updated COD payable: ₹{order.TotalAmount:0.##}.";
+            }
+            else
+            {
+                // Online paid order: refund initiated to original online payment source
+                record.IsRefundSettled = true;
+                var refundNote = $"Online Refund: ₹{refund:0.##} ({item.ProductName} Out of Stock). Refunded to source; Revised Total: ₹{order.TotalAmount:0.##}.";
+                order.Notes = string.IsNullOrWhiteSpace(order.Notes) ? refundNote : $"{order.Notes} | {refundNote}";
+                responseMsg = $"'{item.ProductName}' Out of Stock: ₹{refund:0.##} refunded to customer's online payment! Revised total: ₹{order.TotalAmount:0.##}.";
+            }
         }
-        else if (dto.Action == "Replace")
+        else if (normalizedAction == "Replace")
         {
             var subName = string.IsNullOrWhiteSpace(dto.ReplacementItemName) 
                 ? "Substituted by Store Manager" 
@@ -829,6 +853,11 @@ public class OrderService : IOrderService
             record.ReplacementItemName = subName;
             item.ReplacementItemName = subName;
             order.OrderActionTypeId = 4; // 4 = Replacement (script2.sql [Master].[OrderActionType])
+            responseMsg = $"Item '{item.ProductName}' replaced with '{subName}'.";
+        }
+        else
+        {
+            responseMsg = $"Item '{item.ProductName}' settled via {normalizedAction}.";
         }
 
         _context.UnavailableProductDetails.Add(record);
@@ -836,9 +865,10 @@ public class OrderService : IOrderService
 
         await _context.SaveChangesAsync();
 
-        return ApiResponse<OrderDto>.Ok(
-            MapToOrderDto(order),
-            $"Item '{item.ProductName}' settled via {dto.Action}.");
+        var updatedDto = MapToOrderDto(order);
+        await BroadcastOrderEventAsync("OrderStatusUpdated", MapToOrderDto(order, maskOtp: true));
+
+        return ApiResponse<OrderDto>.Ok(updatedDto, responseMsg);
     }
 
     // script2.sql Feature: Log transit damage / spillage

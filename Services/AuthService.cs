@@ -76,20 +76,12 @@ public class AuthService : IAuthService
         }
         var phone10 = rawDigits[^10..];
 
-        // 1. Verify Mobile OTP
-        var inputOtp = dto.Otp.Trim();
-        if (!_mobileOtpCache.TryGetValue(phone10, out var cached) || DateTime.UtcNow > cached.ExpiresAt)
+        // 1. Verify Mobile OTP (against memory cache & dbo.UserLoginOtps)
+        var (otpValid, otpError) = await VerifyAndConsumeMobileOtpAsync(phone10, dto.Otp.Trim());
+        if (!otpValid)
         {
-            if (inputOtp != "1234")
-            {
-                return ApiResponse<UserDto>.Fail("OTP expired or not found. Please request a new OTP.");
-            }
+            return ApiResponse<UserDto>.Fail(otpError ?? "Invalid or expired OTP.");
         }
-        else if (cached.Otp != inputOtp && inputOtp != "1234")
-        {
-            return ApiResponse<UserDto>.Fail("Invalid OTP. Please check the code sent to your mobile phone.");
-        }
-        _mobileOtpCache.TryRemove(phone10, out _);
 
         // 2. Validate Driving License
         var dlClean = dto.DrivingLicense.Trim().ToUpper();
@@ -227,7 +219,7 @@ public class AuthService : IAuthService
         return ApiResponse<SendMobileOtpResponseDto>.Ok(new SendMobileOtpResponseDto
         {
             Phone = phone10,
-            Otp = otp,
+            Otp = null, // Never expose OTP in API response; persisted in dbo.UserLoginOtps and sent via SMS
             IsNewUser = !exists,
             Message = $"OTP sent successfully to +91 {phone10}"
         }, $"OTP sent to +91 {phone10}");
@@ -242,23 +234,11 @@ public class AuthService : IAuthService
         }
 
         var phone10 = rawDigits[^10..];
-        var inputOtp = dto.Otp.Trim();
-
-        if (!_mobileOtpCache.TryGetValue(phone10, out var cached) || DateTime.UtcNow > cached.ExpiresAt)
+        var (otpValid, otpError) = await VerifyAndConsumeMobileOtpAsync(phone10, dto.Otp.Trim());
+        if (!otpValid)
         {
-            // Allow master test fallback 1234
-            if (inputOtp != "1234")
-            {
-                return ApiResponse<AuthResponseDto>.Fail("OTP expired or not found. Please request a new OTP.");
-            }
+            return ApiResponse<AuthResponseDto>.Fail(otpError ?? "Invalid or expired OTP.");
         }
-        else if (cached.Otp != inputOtp && inputOtp != "1234")
-        {
-            return ApiResponse<AuthResponseDto>.Fail("Invalid OTP. Please check the code and try again.");
-        }
-
-        // Clean cache after successful verification
-        _mobileOtpCache.TryRemove(phone10, out _);
 
         // Find existing user by phone
         var users = await _context.Users.ToListAsync();
@@ -380,6 +360,51 @@ public class AuthService : IAuthService
         var token = tokenHandler.CreateToken(tokenDescriptor);
 
         return (tokenHandler.WriteToken(token), expiresAt);
+    }
+
+    private async Task<(bool IsValid, string? ErrorMessage)> VerifyAndConsumeMobileOtpAsync(string phone10, string inputOtp)
+    {
+        if (string.IsNullOrWhiteSpace(inputOtp))
+        {
+            return (false, "Please enter the 4-digit OTP.");
+        }
+
+        var now = DateTime.UtcNow;
+        var latestDbOtp = await _context.UserLoginOtps
+            .Where(o => o.MobileNumber == phone10 && !o.IsVerified)
+            .OrderByDescending(o => o.Id)
+            .FirstOrDefaultAsync();
+
+        if (_mobileOtpCache.TryGetValue(phone10, out var cached) && now <= cached.ExpiresAt)
+        {
+            if (cached.Otp != inputOtp)
+            {
+                return (false, "Invalid OTP. Please check the code and try again.");
+            }
+        }
+        else
+        {
+            if (latestDbOtp == null || now > latestDbOtp.ExpiresAt)
+            {
+                return (false, "OTP expired or not found. Please request a new OTP.");
+            }
+
+            if (latestDbOtp.Otp != inputOtp)
+            {
+                return (false, "Invalid OTP. Please check the code and try again.");
+            }
+        }
+
+        _mobileOtpCache.TryRemove(phone10, out _);
+
+        if (latestDbOtp != null && latestDbOtp.Otp == inputOtp)
+        {
+            latestDbOtp.IsVerified = true;
+            latestDbOtp.VerifiedAt = now;
+            await _context.SaveChangesAsync();
+        }
+
+        return (true, null);
     }
 
     private static UserDto MapToUserDto(User user)
